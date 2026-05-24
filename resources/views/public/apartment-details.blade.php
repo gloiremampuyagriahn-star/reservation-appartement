@@ -174,75 +174,84 @@
                             <i class="fas fa-check-circle me-2"></i> {{ session('success') }}
                         </div>
                     @endif
-                    <div class="d-flex justify-content-between align-items-center mb-4">
-                        <h3 class="fw-bold mb-0">{{ __('messages.details.booking.title') }}</h3>
-                        <h3 class="text-primary fw-bold mb-0">{{ $apartment->price }}€ <small class="text-muted fs-6">/ {{ $apartment->price_unit }}</small></h3>
-                    </div>
-
-                    <form action="/reservation" method="POST" id="bookingForm">
-                        @csrf
-                        <input type="hidden" name="apartment_id" value="{{ $apartment->id }}">
-                        <input type="hidden" name="client_photo_data" id="photoInput">
-
-                        <div class="row g-3 mb-4">
-                            <div class="col-md-6">
-                                <label class="form-label small fw-bold">{{ __('messages.details.booking.nom') }}</label>
-                                <input type="text" name="client_nom" value="{{ old('client_nom', $lastName) }}" class="form-control rounded-pill border-light bg-light" required>
-                            </div>
-                            <div class="col-md-6">
-                                <label class="form-label small fw-bold">{{ __('messages.details.booking.prenom') }}</label>
-                                <input type="text" name="client_prenom" value="{{ old('client_prenom', $firstName) }}" class="form-control rounded-pill border-light bg-light" required>
-                            </div>
-                            <div class="col-md-6">
-                                <label class="form-label small fw-bold">{{ __('messages.details.booking.postnom') }}</label>
-                                <input type="text" name="client_postnom" value="{{ old('client_postnom') }}" class="form-control rounded-pill border-light bg-light" required>
-                            </div>
-                            <div class="col-md-6">
-                                <label class="form-label small fw-bold">{{ __('messages.details.booking.sexe') }}</label>
-                                <select name="client_sexe" class="form-select rounded-pill border-light bg-light px-3" required>
-                                    <option value="" disabled selected>--</option>
-                                    <option value="M" {{ old('client_sexe') == 'M' ? 'selected' : '' }}>{{ __('messages.details.booking.sexe_m') }}</option>
-                                    <option value="F" {{ old('client_sexe') == 'F' ? 'selected' : '' }}>{{ __('messages.details.booking.sexe_f') }}</option>
-                                </select>
-                            </div>
-                            <div class="col-md-6">
-                                <label class="form-label small fw-bold">{{ __('messages.details.booking.telephone') }}</label>
-                                <input type="text" name="client_telephone" value="{{ old('client_telephone', Auth::user()->phone) }}" class="form-control rounded-pill border-light bg-light" required>
-                            </div>
-                            <div class="col-md-6">
-                                <label class="form-label small fw-bold">{{ __('messages.details.booking.email') }}</label>
-                                <input type="email" name="client_email" value="{{ Auth::user()->email }}" class="form-control rounded-pill border-light px-3" readonly style="background-color: #eef2f7; cursor: not-allowed;" required>
-                            </div>
-                            <div class="col-md-12">
-                                <label class="form-label small fw-bold">{{ __('messages.details.booking.nationalite') }}</label>
-                                <input type="text" name="client_nationalite" value="{{ old('client_nationalite') }}" class="form-control rounded-pill border-light bg-light" required>
-                            </div>
-                            <div class="col-md-6">
-                                <label class="form-label small fw-bold">{{ __('messages.details.booking.check_in') }}</label>
-                                <input type="date" name="check_in" class="form-control rounded-pill border-light bg-light" required>
-                            </div>
-                            <div class="col-md-6">
-                                <label class="form-label small fw-bold">{{ __('messages.details.booking.check_out') }}</label>
-                                <input type="date" name="check_out" class="form-control rounded-pill border-light bg-light" required>
-                            </div>
+                    @if(strtolower($apartment->status) === 'libre' || strtolower($apartment->status) === 'free')
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h3 class="fw-bold mb-0">{{ __('messages.details.booking.title') }}</h3>
+                            <h3 class="text-primary fw-bold mb-0">{{ $apartment->price }}€ <small class="text-muted fs-6">/ {{ $apartment->price_unit }}</small></h3>
                         </div>
 
-                        <div class="mb-4">
-                            <label class="form-label small fw-bold">{{ __('messages.details.booking.photo') }}</label>
-                            <div class="camera-box shadow-inner">
-                                <video id="video" autoplay muted playsinline></video>
-                                <div class="position-absolute bottom-0 start-0 w-100 p-3 bg-gradient-dark text-center">
-                                    <button type="button" id="startBtn" class="btn btn-sm btn-outline-light rounded-pill"><i class="fas fa-camera me-1"></i> {{ __('messages.details.booking.open_camera') }}</button>
-                                    <button type="button" id="captureBtn" class="btn btn-sm btn-light rounded-pill d-none"><i class="fas fa-check-circle me-1"></i> {{ __('messages.details.booking.capture') }}</button>
-                                    <button type="button" id="retakeBtn" class="btn btn-sm btn-danger rounded-pill d-none">{{ __('messages.details.booking.retake') }}</button>
+                        <form action="/reservation" method="POST" id="bookingForm">
+                            @csrf
+                            <input type="hidden" name="apartment_id" value="{{ $apartment->id }}">
+                            <input type="hidden" name="client_photo_data" id="photoInput">
+
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold">{{ __('messages.details.booking.nom') }}</label>
+                                    <input type="text" name="client_nom" value="{{ old('client_nom', $lastName) }}" class="form-control rounded-pill border-light bg-light" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold">{{ __('messages.details.booking.prenom') }}</label>
+                                    <input type="text" name="client_prenom" value="{{ old('client_prenom', $firstName) }}" class="form-control rounded-pill border-light bg-light" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold">{{ __('messages.details.booking.postnom') }}</label>
+                                    <input type="text" name="client_postnom" value="{{ old('client_postnom') }}" class="form-control rounded-pill border-light bg-light" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold">{{ __('messages.details.booking.sexe') }}</label>
+                                    <select name="client_sexe" class="form-select rounded-pill border-light bg-light px-3" required>
+                                        <option value="" disabled selected>--</option>
+                                        <option value="M" {{ old('client_sexe') == 'M' ? 'selected' : '' }}>{{ __('messages.details.booking.sexe_m') }}</option>
+                                        <option value="F" {{ old('client_sexe') == 'F' ? 'selected' : '' }}>{{ __('messages.details.booking.sexe_f') }}</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold">{{ __('messages.details.booking.telephone') }}</label>
+                                    <input type="text" name="client_telephone" value="{{ old('client_telephone', Auth::user()->phone) }}" class="form-control rounded-pill border-light bg-light" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold">{{ __('messages.details.booking.email') }}</label>
+                                    <input type="email" name="client_email" value="{{ Auth::user()->email }}" class="form-control rounded-pill border-light px-3" readonly style="background-color: #eef2f7; cursor: not-allowed;" required>
+                                </div>
+                                <div class="col-md-12">
+                                    <label class="form-label small fw-bold">{{ __('messages.details.booking.nationalite') }}</label>
+                                    <input type="text" name="client_nationalite" value="{{ old('client_nationalite') }}" class="form-control rounded-pill border-light bg-light" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold">{{ __('messages.details.booking.check_in') }}</label>
+                                    <input type="date" name="check_in" class="form-control rounded-pill border-light bg-light" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold">{{ __('messages.details.booking.check_out') }}</label>
+                                    <input type="date" name="check_out" class="form-control rounded-pill border-light bg-light" required>
                                 </div>
                             </div>
-                            <canvas id="photoCanvas"></canvas>
-                            <div id="captureSuccess" class="alert alert-success mt-2 p-2 small d-none"><i class="fas fa-smile me-1"></i> {{ __('messages.details.booking.photo_success') }}</div>
-                        </div>
 
-                        <button type="submit" class="btn btn-primary w-100 py-3 rounded-pill fw-bold fs-5 shadow">{{ __('messages.details.booking.submit') }}</button>
-                    </form>
+                            <div class="mb-4">
+                                <label class="form-label small fw-bold">{{ __('messages.details.booking.photo') }}</label>
+                                <div class="camera-box shadow-inner">
+                                    <video id="video" autoplay muted playsinline></video>
+                                    <div class="position-absolute bottom-0 start-0 w-100 p-3 bg-gradient-dark text-center">
+                                        <button type="button" id="startBtn" class="btn btn-sm btn-outline-light rounded-pill"><i class="fas fa-camera me-1"></i> {{ __('messages.details.booking.open_camera') }}</button>
+                                        <button type="button" id="captureBtn" class="btn btn-sm btn-light rounded-pill d-none"><i class="fas fa-check-circle me-1"></i> {{ __('messages.details.booking.capture') }}</button>
+                                        <button type="button" id="retakeBtn" class="btn btn-sm btn-danger rounded-pill d-none">{{ __('messages.details.booking.retake') }}</button>
+                                    </div>
+                                </div>
+                                <canvas id="photoCanvas"></canvas>
+                                <div id="captureSuccess" class="alert alert-success mt-2 p-2 small d-none"><i class="fas fa-smile me-1"></i> {{ __('messages.details.booking.photo_success') }}</div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100 py-3 rounded-pill fw-bold fs-5 shadow">{{ __('messages.details.booking.submit') }}</button>
+                        </form>
+                    @else
+                        <div class="text-center py-5">
+                            <i class="fas fa-calendar-times text-danger mb-3" style="font-size: 4rem;"></i>
+                            <h3 class="fw-bold">{{ app()->getLocale() == 'en' ? 'Apartment Unavailable' : 'Appartement Non Disponible' }}</h3>
+                            <p class="text-muted">{{ app()->getLocale() == 'en' ? 'Sorry, this apartment is currently occupied and cannot be reserved.' : 'Désolé, cet appartement est actuellement occupé et ne peut pas être réservé.' }}</p>
+                            <a href="/apartments" class="btn btn-primary rounded-pill mt-3 px-4">{{ app()->getLocale() == 'en' ? 'See Other Apartments' : 'Voir d\'autres appartements' }}</a>
+                        </div>
+                    @endif
                 </div>
             @endguest
         </div>
