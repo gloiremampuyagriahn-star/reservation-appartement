@@ -19,6 +19,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        \Illuminate\Support\Facades\View::share('unread_count', \App\Models\Reservation::where('is_read', false)->count());
+        \Illuminate\Support\Facades\View::share('site_name', \App\Models\Setting::get('site_name', 'andros'));
     }
 }
